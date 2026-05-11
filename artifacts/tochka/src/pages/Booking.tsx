@@ -13,116 +13,99 @@ const COURTS = [
 ];
 
 const TIME_SLOTS = [
-  "06:00", "07:00", "08:00", "09:00", "10:00", "11:00",
-  "12:00", "13:00", "14:00", "15:00", "16:00", "17:00",
-  "18:00", "19:00", "20:00", "21:00", "22:00", "23:00",
+  "06:00","07:00","08:00","09:00","10:00","11:00",
+  "12:00","13:00","14:00","15:00","16:00","17:00",
+  "18:00","19:00","20:00","21:00","22:00","23:00",
 ];
 
-const BOOKED_SLOTS: Record<string, string[]> = {
-  "court-1": ["09:00", "10:00", "18:00", "19:00", "20:00"],
-  "court-2": ["08:00", "14:00", "15:00", "21:00"],
-  "court-3": ["11:00", "17:00", "18:00"],
-  "court-4": ["10:00", "11:00", "12:00", "20:00", "21:00", "22:00"],
+const BOOKED: Record<string, string[]> = {
+  "court-1": ["09:00","10:00","18:00","19:00","20:00"],
+  "court-2": ["08:00","14:00","15:00","21:00"],
+  "court-3": ["11:00","17:00","18:00"],
+  "court-4": ["10:00","11:00","12:00","20:00","21:00","22:00"],
 };
 
 const STEPS = [
-  { id: 1, label: "Court", icon: Trophy },
-  { id: 2, label: "Date", icon: Calendar },
-  { id: 3, label: "Time", icon: Clock },
+  { id: 1, label: "Court",   icon: Trophy },
+  { id: 2, label: "Date",    icon: Calendar },
+  { id: 3, label: "Time",    icon: Clock },
   { id: 4, label: "Details", icon: User },
 ];
 
-function formatDate(d: Date) {
-  return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long" });
+function fmtDate(d: Date) {
+  return d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
 }
 
-function getDateOptions(): Date[] {
-  const dates: Date[] = [];
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  for (let i = 0; i < 30; i++) {
-    const d = new Date(today);
-    d.setDate(today.getDate() + i);
-    dates.push(d);
-  }
-  return dates;
+function nextHour(slot: string) {
+  return `${String(Number(slot.split(":")[0]) + 1).padStart(2, "0")}:00`;
+}
+
+function getDateOptions() {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  return Array.from({ length: 30 }, (_, i) => {
+    const d = new Date(today); d.setDate(today.getDate() + i); return d;
+  });
 }
 
 export default function Booking() {
   const search = useSearch();
-  const params = new URLSearchParams(search);
-  const preSelectedCourt = params.get("court") || "";
+  const preSelected = new URLSearchParams(search).get("court") || "";
 
-  const [step, setStep] = useState(preSelectedCourt ? 2 : 1);
-  const [selectedCourt, setSelectedCourt] = useState(preSelectedCourt);
-  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
-  const [selectedTime, setSelectedTime] = useState("");
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [players, setPlayers] = useState<2 | 4>(4);
-  const [confirmed, setConfirmed] = useState(false);
+  const [step, setStep]             = useState(preSelected ? 2 : 1);
+  const [courtId, setCourtId]       = useState(preSelected);
+  const [date, setDate]             = useState<Date | null>(null);
+  const [time, setTime]             = useState("");
+  const [name, setName]             = useState("");
+  const [phone, setPhone]           = useState("");
+  const [players, setPlayers]       = useState<2 | 4>(4);
+  const [confirmed, setConfirmed]   = useState(false);
 
-  const court = COURTS.find((c) => c.id === selectedCourt);
-  const bookedForCourt = selectedCourt ? BOOKED_SLOTS[selectedCourt] || [] : [];
+  const court   = COURTS.find((c) => c.id === courtId);
+  const booked  = courtId ? BOOKED[courtId] ?? [] : [];
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setConfirmed(true);
+  function reset() {
+    setConfirmed(false); setStep(1); setCourtId(""); setDate(null);
+    setTime(""); setName(""); setPhone(""); setPlayers(4);
   }
 
-  if (confirmed && court && selectedDate) {
+  if (confirmed && court && date) {
     return (
       <Layout>
-        <div className="min-h-screen flex items-center justify-center px-5 pt-24 pb-16 bg-background">
+        <div className="min-h-screen flex items-center justify-center px-6 pt-24 pb-16 bg-background">
           <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.5, type: "spring", bounce: 0.3 }}
-            className="max-w-md w-full"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, type: "spring", bounce: 0.25 }}
+            className="w-full max-w-md"
           >
-            {/* Success icon */}
-            <div className="w-16 h-16 bg-primary flex items-center justify-center mb-8">
-              <Check size={32} className="text-black" />
+            <div className="w-12 h-12 bg-primary flex items-center justify-center mb-8">
+              <Check size={22} className="text-primary-foreground" strokeWidth={2.5} />
             </div>
+            <span className="rule-yellow" />
+            <h2 className="font-heading font-semibold text-4xl uppercase text-white tracking-tight mb-1">Booking<br />Confirmed.</h2>
+            <p className="text-white/40 text-sm font-light mb-10">Your court is reserved. See you on the court.</p>
 
-            <h2 className="font-heading font-black text-5xl uppercase text-white mb-2">
-              You're<br /><span className="text-primary">In.</span>
-            </h2>
-            <p className="text-white/40 mb-10 text-sm">Your court is reserved. See you on the court!</p>
-
-            <div className="glass border border-white/5 p-6 space-y-4 mb-6">
+            <div className="border border-border/50 bg-card p-6 mb-6">
               {[
-                { label: "Court", value: `${court.name} — ${court.type}` },
-                { label: "Date", value: formatDate(selectedDate) },
-                { label: "Time", value: `${selectedTime} – ${String(Number(selectedTime.split(":")[0]) + 1).padStart(2, "0")}:00` },
-                { label: "Players", value: String(players) },
-                { label: "Name", value: name },
-              ].map((row) => (
-                <div key={row.label} className="flex justify-between text-sm">
-                  <span className="text-white/40 uppercase tracking-wider text-xs">{row.label}</span>
-                  <span className="font-semibold text-white">{row.value}</span>
+                { l: "Court",   v: `${court.name} — ${court.type}` },
+                { l: "Date",    v: fmtDate(date) },
+                { l: "Time",    v: `${time} – ${nextHour(time)}` },
+                { l: "Players", v: String(players) },
+                { l: "Name",    v: name },
+              ].map((r) => (
+                <div key={r.l} className="flex justify-between py-2.5 border-b border-border/30 last:border-0 text-sm">
+                  <span className="text-white/30 uppercase tracking-wider text-[10px] self-center">{r.l}</span>
+                  <span className="text-white font-medium text-right">{r.v}</span>
                 </div>
               ))}
-              <div className="border-t border-white/5 pt-4 flex justify-between">
-                <span className="text-white/40 uppercase tracking-wider text-xs">Total</span>
-                <span className="font-heading font-black text-2xl text-primary">{court.price} SAR</span>
+              <div className="flex justify-between pt-4 mt-1">
+                <span className="text-white/30 uppercase tracking-wider text-[10px] self-center">Total</span>
+                <span className="font-heading font-semibold text-2xl text-primary">{court.price} <span className="text-sm text-white/30 font-normal">SAR</span></span>
               </div>
             </div>
 
-            <button
-              onClick={() => {
-                setConfirmed(false);
-                setStep(1);
-                setSelectedCourt("");
-                setSelectedDate(null);
-                setSelectedTime("");
-                setName("");
-                setPhone("");
-                setPlayers(4);
-              }}
-              className="w-full bg-primary text-black hover:bg-white px-8 py-4 font-heading font-bold uppercase tracking-widest text-sm transition-all duration-200"
-              data-testid="button-book-another"
-            >
+            <button onClick={reset} data-testid="button-book-another"
+              className="w-full bg-primary text-primary-foreground hover:bg-primary/90 py-4 text-xs font-heading font-semibold uppercase tracking-widest transition-all duration-200">
               Book Another Court
             </button>
           </motion.div>
@@ -133,216 +116,211 @@ export default function Booking() {
 
   return (
     <Layout>
-      {/* Header — dark */}
-      <section className="pt-32 pb-12 bg-background px-5 md:px-8 border-b border-white/5">
-        <div className="max-w-4xl mx-auto">
-          <p className="text-xs font-bold uppercase tracking-widest text-primary mb-4">Reserve Your Slot</p>
-          <h1 className="font-heading font-black text-[clamp(2.5rem,7vw,5rem)] uppercase leading-[0.9] text-white">
-            Book a<br /><span className="text-primary">Court.</span>
-          </h1>
+      {/* Header — split */}
+      <section className="flex flex-col lg:flex-row border-b border-border/40">
+        <div className="bg-background flex-1 flex items-end pb-12 px-8 md:px-14 pt-28">
+          <div>
+            <span className="rule-yellow" />
+            <h1 className="font-heading font-semibold text-[clamp(2.8rem,7vw,6rem)] uppercase leading-[0.9] text-white tracking-tight">
+              Reserve<br />a Court.
+            </h1>
+          </div>
+        </div>
+        <div className="panel-light flex-1 flex items-end pb-12 px-8 md:px-14 pt-12 lg:pt-28">
+          <p className="text-gray-400 text-sm font-light leading-relaxed max-w-xs">
+            Complete the steps below to secure your booking. Available 6 AM daily — peak slots go fast.
+          </p>
         </div>
       </section>
 
-      <section className="bg-background py-12 px-5 md:px-8 min-h-screen">
-        <div className="max-w-4xl mx-auto">
+      {/* Booking body — split: dark form / light summary */}
+      <section className="flex flex-col lg:flex-row min-h-[70vh]">
+        {/* Left — dark — form */}
+        <div className="bg-background flex-1 px-8 md:px-14 py-12">
           {/* Step indicator */}
-          <div className="flex items-center mb-12 relative">
-            <div className="absolute top-4 left-0 right-0 h-px bg-white/5 z-0" />
-            <div className="flex justify-between w-full relative z-10">
-              {STEPS.map((s) => {
-                const Icon = s.icon;
-                const isActive = s.id === step;
-                const isDone = s.id < step;
-                return (
-                  <div key={s.id} className="flex flex-col items-center gap-2">
-                    <div className={cn(
-                      "w-8 h-8 flex items-center justify-center border transition-all duration-300 text-xs",
-                      isActive ? "bg-primary border-primary text-black" :
-                      isDone ? "bg-primary/10 border-primary/30 text-primary" :
-                      "bg-background border-white/10 text-white/30"
-                    )}>
-                      {isDone ? <Check size={14} /> : <Icon size={14} />}
-                    </div>
-                    <span className={cn(
-                      "text-xs font-bold uppercase tracking-widest hidden sm:block",
-                      isActive ? "text-primary" : isDone ? "text-white/40" : "text-white/20"
-                    )}>{s.label}</span>
-                  </div>
-                );
-              })}
-            </div>
+          <div className="flex items-center gap-0 mb-10 border border-border/40 divide-x divide-border/40 w-fit">
+            {STEPS.map((s) => {
+              const Icon = s.icon;
+              const isActive = s.id === step;
+              const isDone   = s.id < step;
+              return (
+                <div key={s.id} className={cn(
+                  "flex items-center gap-2 px-4 py-2.5 text-[10px] font-semibold uppercase tracking-widest transition-colors",
+                  isActive ? "bg-primary text-primary-foreground" :
+                  isDone   ? "bg-primary/8 text-primary" :
+                             "text-white/25"
+                )}>
+                  {isDone ? <Check size={12} strokeWidth={2.5} /> : <Icon size={12} />}
+                  <span className="hidden sm:inline">{s.label}</span>
+                </div>
+              );
+            })}
           </div>
 
           <AnimatePresence mode="wait">
-            {/* Step 1: Court */}
+            {/* Step 1 */}
             {step === 1 && (
-              <motion.div key="step1" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.25 }}>
-                <h2 className="font-heading font-bold text-2xl uppercase tracking-wide text-white mb-6">Choose a Court</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <motion.div key="s1" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.22 }}>
+                <h2 className="font-heading font-semibold text-xl uppercase text-white tracking-wide mb-5">Select a Court</h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg">
                   {COURTS.map((c) => (
-                    <button
-                      key={c.id}
-                      data-testid={`button-court-${c.id}`}
-                      onClick={() => { setSelectedCourt(c.id); setStep(2); }}
+                    <button key={c.id} data-testid={`button-court-${c.id}`}
+                      onClick={() => { setCourtId(c.id); setStep(2); }}
                       className={cn(
-                        "glass border text-left p-6 transition-all duration-200 group hover:border-primary/40",
-                        selectedCourt === c.id ? "border-primary/60" : "border-white/5"
-                      )}
-                    >
-                      <div className="flex justify-between items-start mb-3">
-                        <span className="text-xs font-bold uppercase tracking-widest text-primary bg-primary/10 px-2 py-0.5">{c.tag}</span>
-                        <span className="font-heading font-black text-xl text-primary">{c.price} <span className="text-xs text-white/30 font-normal">SAR/hr</span></span>
+                        "border text-left p-5 transition-all duration-200 group hover:border-primary/50",
+                        courtId === c.id ? "border-primary/50 bg-primary/5" : "border-border/50 bg-card"
+                      )}>
+                      <div className="flex justify-between items-start mb-2">
+                        <span className="text-[9px] font-semibold uppercase tracking-widest text-primary border border-primary/25 bg-primary/6 px-2 py-0.5">{c.tag}</span>
+                        <span className="font-heading font-semibold text-primary text-lg">{c.price} <span className="text-white/25 text-xs font-normal">SAR</span></span>
                       </div>
-                      <h3 className="font-heading font-bold uppercase text-white text-xl mb-0.5">{c.name}</h3>
-                      <p className="text-white/30 text-xs uppercase tracking-wider">{c.type}</p>
+                      <h3 className="font-heading font-semibold uppercase text-white text-base mb-0.5 tracking-wide">{c.name}</h3>
+                      <p className="text-white/30 text-[10px] uppercase tracking-wider">{c.type}</p>
                     </button>
                   ))}
                 </div>
               </motion.div>
             )}
 
-            {/* Step 2: Date */}
+            {/* Step 2 */}
             {step === 2 && (
-              <motion.div key="step2" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.25 }}>
-                <h2 className="font-heading font-bold text-2xl uppercase tracking-wide text-white mb-6">Pick a Date</h2>
-                <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 mb-8">
+              <motion.div key="s2" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.22 }}>
+                <h2 className="font-heading font-semibold text-xl uppercase text-white tracking-wide mb-5">Select a Date</h2>
+                <div className="grid grid-cols-5 gap-2 max-w-lg mb-7">
                   {getDateOptions().slice(0, 15).map((d, i) => {
-                    const isSelected = selectedDate?.toDateString() === d.toDateString();
+                    const sel = date?.toDateString() === d.toDateString();
                     return (
-                      <button
-                        key={i}
-                        data-testid={`button-date-${i}`}
-                        onClick={() => setSelectedDate(d)}
+                      <button key={i} data-testid={`button-date-${i}`} onClick={() => setDate(d)}
                         className={cn(
-                          "py-4 text-center border transition-all duration-200",
-                          isSelected ? "bg-primary border-primary text-black" : "glass border-white/5 hover:border-primary/30 text-white"
-                        )}
-                      >
-                        <div className="text-xs uppercase font-bold opacity-60">{d.toLocaleDateString("en-GB", { weekday: "short" })}</div>
-                        <div className="text-2xl font-heading font-black leading-tight">{d.getDate()}</div>
-                        <div className="text-xs opacity-60">{d.toLocaleDateString("en-GB", { month: "short" })}</div>
+                          "py-3.5 text-center border transition-all duration-150",
+                          sel ? "bg-primary border-primary text-primary-foreground" : "border-border/40 bg-card text-white hover:border-primary/40"
+                        )}>
+                        <div className="text-[9px] uppercase tracking-wider opacity-60 mb-0.5">{d.toLocaleDateString("en-GB", { weekday: "short" })}</div>
+                        <div className="font-heading font-semibold text-lg leading-none">{d.getDate()}</div>
+                        <div className="text-[9px] opacity-50 mt-0.5">{d.toLocaleDateString("en-GB", { month: "short" })}</div>
                       </button>
                     );
                   })}
                 </div>
                 <div className="flex gap-3">
-                  <button onClick={() => setStep(1)} className="border border-white/10 text-white/40 hover:text-white hover:border-white/30 px-6 py-3 text-xs font-bold uppercase tracking-widest transition-all">Back</button>
-                  <button onClick={() => selectedDate && setStep(3)} disabled={!selectedDate} data-testid="button-next-date"
-                    className="bg-primary text-black hover:bg-white px-8 py-3 text-xs font-heading font-bold uppercase tracking-widest transition-all disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-2">
-                    Next <ChevronRight size={14} />
+                  <button onClick={() => setStep(1)} className="border border-border/40 text-white/35 hover:text-white/70 hover:border-border px-5 py-2.5 text-[10px] font-semibold uppercase tracking-widest transition-all">Back</button>
+                  <button onClick={() => date && setStep(3)} disabled={!date} data-testid="button-next-date"
+                    className="inline-flex items-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 px-6 py-2.5 text-[10px] font-heading font-semibold uppercase tracking-widest transition-all disabled:opacity-30 disabled:cursor-not-allowed">
+                    Continue <ChevronRight size={12} />
                   </button>
                 </div>
               </motion.div>
             )}
 
-            {/* Step 3: Time */}
+            {/* Step 3 */}
             {step === 3 && (
-              <motion.div key="step3" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.25 }}>
-                <div className="flex items-start justify-between mb-6">
-                  <h2 className="font-heading font-bold text-2xl uppercase tracking-wide text-white">Pick a Time</h2>
-                  {selectedDate && <span className="text-white/30 text-xs uppercase tracking-wider">{formatDate(selectedDate)}</span>}
+              <motion.div key="s3" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.22 }}>
+                <div className="flex items-center justify-between mb-5">
+                  <h2 className="font-heading font-semibold text-xl uppercase text-white tracking-wide">Select a Time</h2>
+                  {date && <span className="text-white/25 text-[10px] uppercase tracking-widest">{fmtDate(date)}</span>}
                 </div>
-                <div className="flex gap-4 text-xs text-white/30 mb-5 uppercase tracking-widest">
-                  <span className="flex items-center gap-1.5"><span className="w-3 h-3 border border-white/10 inline-block" /> Available</span>
-                  <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-primary inline-block" /> Selected</span>
-                  <span className="flex items-center gap-1.5"><span className="w-3 h-3 bg-white/5 inline-block" /> Booked</span>
+                <div className="flex gap-5 text-[10px] text-white/25 mb-5 uppercase tracking-widest">
+                  <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 border border-border/50 inline-block" /> Available</span>
+                  <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 bg-primary inline-block" /> Selected</span>
+                  <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 bg-border/25 inline-block" /> Booked</span>
                 </div>
-                <div className="grid grid-cols-4 sm:grid-cols-6 gap-2 mb-8">
+                <div className="grid grid-cols-4 sm:grid-cols-6 gap-2 max-w-lg mb-7">
                   {TIME_SLOTS.map((slot) => {
-                    const isBooked = bookedForCourt.includes(slot);
-                    const isSelected = selectedTime === slot;
+                    const isBooked = booked.includes(slot);
+                    const isSel    = time === slot;
                     return (
-                      <button
-                        key={slot}
-                        data-testid={`button-slot-${slot}`}
-                        disabled={isBooked}
-                        onClick={() => !isBooked && setSelectedTime(slot)}
+                      <button key={slot} data-testid={`button-slot-${slot}`} disabled={isBooked}
+                        onClick={() => !isBooked && setTime(slot)}
                         className={cn(
-                          "py-3 text-center text-xs font-heading font-bold uppercase tracking-wider border transition-all duration-150",
-                          isBooked ? "bg-white/3 border-white/3 text-white/15 cursor-not-allowed line-through" :
-                          isSelected ? "bg-primary border-primary text-black" :
-                          "glass border-white/5 hover:border-primary/40 text-white"
-                        )}
-                      >{slot}</button>
+                          "py-2.5 text-center text-[10px] font-heading font-semibold uppercase tracking-widest border transition-all duration-150",
+                          isBooked ? "border-border/15 bg-card/30 text-white/15 cursor-not-allowed line-through" :
+                          isSel    ? "bg-primary border-primary text-primary-foreground" :
+                                     "border-border/40 bg-card text-white hover:border-primary/40"
+                        )}>{slot}</button>
                     );
                   })}
                 </div>
                 <div className="flex gap-3">
-                  <button onClick={() => setStep(2)} className="border border-white/10 text-white/40 hover:text-white hover:border-white/30 px-6 py-3 text-xs font-bold uppercase tracking-widest transition-all">Back</button>
-                  <button onClick={() => selectedTime && setStep(4)} disabled={!selectedTime} data-testid="button-next-time"
-                    className="bg-primary text-black hover:bg-white px-8 py-3 text-xs font-heading font-bold uppercase tracking-widest transition-all disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-2">
-                    Next <ChevronRight size={14} />
+                  <button onClick={() => setStep(2)} className="border border-border/40 text-white/35 hover:text-white/70 hover:border-border px-5 py-2.5 text-[10px] font-semibold uppercase tracking-widest transition-all">Back</button>
+                  <button onClick={() => time && setStep(4)} disabled={!time} data-testid="button-next-time"
+                    className="inline-flex items-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 px-6 py-2.5 text-[10px] font-heading font-semibold uppercase tracking-widest transition-all disabled:opacity-30 disabled:cursor-not-allowed">
+                    Continue <ChevronRight size={12} />
                   </button>
                 </div>
               </motion.div>
             )}
 
-            {/* Step 4: Details */}
+            {/* Step 4 */}
             {step === 4 && (
-              <motion.div key="step4" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.25 }}>
-                <h2 className="font-heading font-bold text-2xl uppercase tracking-wide text-white mb-6">Your Details</h2>
-                <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
-                  <form onSubmit={handleSubmit} className="md:col-span-3 space-y-5">
-                    <div>
-                      <label className="block text-xs font-bold uppercase tracking-widest text-white/30 mb-2" htmlFor="input-name">Full Name</label>
-                      <input id="input-name" data-testid="input-name" type="text" required value={name} onChange={(e) => setName(e.target.value)}
-                        placeholder="Your name"
-                        className="w-full bg-transparent border border-white/10 focus:border-primary px-4 py-3 text-white placeholder:text-white/20 outline-none transition-colors text-sm" />
+              <motion.div key="s4" initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.22 }}>
+                <h2 className="font-heading font-semibold text-xl uppercase text-white tracking-wide mb-6">Your Details</h2>
+                <form onSubmit={(e) => { e.preventDefault(); setConfirmed(true); }} className="space-y-4 max-w-sm">
+                  <div>
+                    <label className="block text-[10px] font-semibold uppercase tracking-widest text-white/30 mb-1.5" htmlFor="input-name">Full Name</label>
+                    <input id="input-name" data-testid="input-name" type="text" required value={name} onChange={(e) => setName(e.target.value)}
+                      placeholder="Your full name"
+                      className="w-full bg-card border border-border/50 focus:border-primary/60 px-4 py-3 text-white text-sm placeholder:text-white/20 outline-none transition-colors" />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-semibold uppercase tracking-widest text-white/30 mb-1.5" htmlFor="input-phone">Phone Number</label>
+                    <input id="input-phone" data-testid="input-phone" type="tel" required value={phone} onChange={(e) => setPhone(e.target.value)}
+                      placeholder="+966 5XX XXX XXXX"
+                      className="w-full bg-card border border-border/50 focus:border-primary/60 px-4 py-3 text-white text-sm placeholder:text-white/20 outline-none transition-colors" />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-semibold uppercase tracking-widest text-white/30 mb-2">Number of Players</label>
+                    <div className="flex gap-3">
+                      {([2, 4] as const).map((n) => (
+                        <button key={n} type="button" data-testid={`button-players-${n}`} onClick={() => setPlayers(n)}
+                          className={cn(
+                            "flex-1 py-3 border text-lg font-heading font-semibold transition-all duration-150",
+                            players === n ? "bg-primary border-primary text-primary-foreground" : "border-border/50 bg-card text-white/60 hover:border-primary/40"
+                          )}>{n}</button>
+                      ))}
                     </div>
-                    <div>
-                      <label className="block text-xs font-bold uppercase tracking-widest text-white/30 mb-2" htmlFor="input-phone">Phone</label>
-                      <input id="input-phone" data-testid="input-phone" type="tel" required value={phone} onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+966 5XX XXX XXXX"
-                        className="w-full bg-transparent border border-white/10 focus:border-primary px-4 py-3 text-white placeholder:text-white/20 outline-none transition-colors text-sm" />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-bold uppercase tracking-widest text-white/30 mb-3">Players</label>
-                      <div className="flex gap-3">
-                        {([2, 4] as const).map((n) => (
-                          <button key={n} type="button" data-testid={`button-players-${n}`} onClick={() => setPlayers(n)}
-                            className={cn(
-                              "flex-1 py-3 border font-heading font-bold text-lg transition-all duration-200",
-                              players === n ? "bg-primary border-primary text-black" : "glass border-white/10 text-white hover:border-primary/40"
-                            )}>{n}</button>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="flex gap-3 pt-2">
-                      <button type="button" onClick={() => setStep(3)} className="border border-white/10 text-white/40 hover:text-white hover:border-white/30 px-6 py-3 text-xs font-bold uppercase tracking-widest transition-all">Back</button>
-                      <button type="submit" data-testid="button-confirm-booking"
-                        className="flex-1 bg-primary text-black hover:bg-white px-8 py-4 font-heading font-bold uppercase tracking-widest text-sm transition-all duration-200">
-                        Confirm Booking
-                      </button>
-                    </div>
-                  </form>
-
-                  {/* Summary */}
-                  {court && selectedDate && (
-                    <div className="md:col-span-2 glass border border-white/5 p-6 h-fit">
-                      <h3 className="text-xs font-bold uppercase tracking-widest text-white/30 mb-5">Summary</h3>
-                      <div className="space-y-3">
-                        {[
-                          { l: "Court", v: court.name },
-                          { l: "Type", v: court.type },
-                          { l: "Date", v: formatDate(selectedDate) },
-                          { l: "Time", v: selectedTime ? `${selectedTime} – ${String(Number(selectedTime.split(":")[0]) + 1).padStart(2, "0")}:00` : "—" },
-                        ].map((row) => (
-                          <div key={row.l} className="flex justify-between text-sm">
-                            <span className="text-white/30 uppercase tracking-wider text-xs">{row.l}</span>
-                            <span className="text-white font-medium text-xs">{row.v}</span>
-                          </div>
-                        ))}
-                        <div className="border-t border-white/5 pt-3 flex justify-between">
-                          <span className="text-white/30 uppercase tracking-wider text-xs">Total</span>
-                          <span className="font-heading font-black text-xl text-primary">{court.price} SAR</span>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
+                  </div>
+                  <div className="flex gap-3 pt-2">
+                    <button type="button" onClick={() => setStep(3)} className="border border-border/40 text-white/35 hover:text-white/70 hover:border-border px-5 py-3 text-[10px] font-semibold uppercase tracking-widest transition-all">Back</button>
+                    <button type="submit" data-testid="button-confirm-booking"
+                      className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 py-3.5 text-xs font-heading font-semibold uppercase tracking-widest transition-all duration-200">
+                      Confirm Booking
+                    </button>
+                  </div>
+                </form>
               </motion.div>
             )}
           </AnimatePresence>
+        </div>
+
+        {/* Right — light — summary */}
+        <div className="panel-light lg:w-80 xl:w-96 px-8 md:px-10 py-12 flex-shrink-0">
+          <h3 className="text-[10px] font-semibold uppercase tracking-widest text-gray-400 mb-6">Booking Summary</h3>
+
+          {!court ? (
+            <p className="text-gray-300 text-sm font-light">Select a court to see your summary.</p>
+          ) : (
+            <div className="space-y-0 divide-y divide-gray-100">
+              {[
+                { l: "Court",    v: court.name, highlight: false },
+                { l: "Type",     v: court.type, highlight: false },
+                { l: "Date",     v: date ? fmtDate(date) : "—", highlight: false },
+                { l: "Time",     v: time ? `${time} – ${nextHour(time)}` : "—", highlight: false },
+                { l: "Duration", v: "1 hour", highlight: false },
+              ].map((r) => (
+                <div key={r.l} className="flex justify-between py-3.5 text-sm">
+                  <span className="text-gray-400 font-light">{r.l}</span>
+                  <span className="text-gray-700 font-medium text-right text-xs">{r.v}</span>
+                </div>
+              ))}
+              <div className="flex justify-between pt-5 mt-1">
+                <span className="text-gray-400 text-sm font-light">Total</span>
+                <div className="text-right">
+                  <span className="font-heading font-semibold text-2xl text-gray-900">{court.price}</span>
+                  <span className="text-gray-400 text-xs ml-1">SAR</span>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </section>
     </Layout>
