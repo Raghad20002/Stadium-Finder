@@ -1,0 +1,32 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "vfeecJejOwxMxlvKXyvzK"
+uri = "file://artifacts/tochka/src/assets/images/hero.png"
+type = "image"
+title = "Dramatic padel court hero scene"
+
+[[generated]]
+id = "jVErFVqEyi4Fo4ocv0Ggu"
+uri = "file://artifacts/tochka/src/assets/images/court-1.png"
+type = "image"
+title = "Standard indoor padel court"
+
+[[generated]]
+id = "ezbmxbQkbofDGzhkR_KWR"
+uri = "file://artifacts/tochka/src/assets/images/court-2.png"
+type = "image"
+title = "Premium indoor padel court"
+
+[[generated]]
+id = "riYWax44bXs8pyBA-7N4k"
+uri = "file://artifacts/tochka/src/assets/images/court-3.png"
+type = "image"
+title = "Outdoor padel court at night"
+
+[[generated]]
+id = "Qnl5pDT8QUETQXDhGaItT"
+uri = "file://artifacts/tochka/src/assets/images/court-4.png"
+type = "image"
+title = "VIP indoor padel court"
