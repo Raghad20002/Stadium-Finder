@@ -1,71 +1,58 @@
 import { Link } from "wouter";
 
 export function Footer() {
-  const year = new Date().getFullYear();
   return (
-    <footer className="bg-background border-t border-border/50">
-      {/* Marquee band */}
-      <div className="overflow-hidden border-b border-border/30 py-3.5">
-        <div className="animate-marquee">
-          {Array.from({ length: 10 }).map((_, i) => (
-            <span key={i} className="inline-flex items-center gap-5 px-5 text-white/20 font-heading text-xs tracking-[0.25em] uppercase">
-              Tochka Padel Club <span className="text-primary text-[6px]">◆</span>
+    <footer className="bg-black border-t border-white/5">
+      {/* Top bar */}
+      <div className="bg-primary py-4 overflow-hidden relative">
+        <div className="animate-marquee whitespace-nowrap">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <span key={i} className="inline-flex items-center gap-6 px-6 text-black font-heading font-bold uppercase text-sm tracking-widest">
+              Tochka Padel Club <span className="text-black/40">•</span> Book Your Court <span className="text-black/40">•</span>
             </span>
           ))}
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-10 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-14">
-          {/* Brand */}
-          <div className="md:col-span-4">
-            <Link href="/" className="inline-block mb-5">
-              <span className="font-heading font-semibold text-lg tracking-[0.2em] text-white uppercase">Tochka</span>
-            </Link>
-            <p className="text-white/35 text-sm leading-relaxed max-w-xs">
-              A premium padel club and café in the heart of Riyadh — where sport and social life converge.
+      <div className="max-w-7xl mx-auto px-5 md:px-8 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+          <div>
+            <div className="flex items-center gap-1 mb-4">
+              <span className="font-heading font-bold text-3xl tracking-widest text-white uppercase">Tochka</span>
+              <span className="w-2 h-2 rounded-full bg-primary ml-1" />
+            </div>
+            <p className="text-white/40 text-sm leading-relaxed max-w-xs">
+              The place where friends meet. Premium padel and coffee — blending sport with social life.
             </p>
           </div>
 
-          {/* Links */}
-          <div className="md:col-span-3 md:col-start-6">
-            <h5 className="text-white/25 text-[10px] font-semibold uppercase tracking-[0.2em] mb-4">Navigate</h5>
-            <ul className="space-y-2.5">
-              {[
-                { href: "/", label: "Home" },
-                { href: "/courts", label: "Courts & Pricing" },
-                { href: "/booking", label: "Book a Court" },
-                { href: "/about", label: "About" },
-              ].map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="text-white/45 hover:text-white text-sm transition-colors duration-200">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
+          <div>
+            <h4 className="text-xs font-bold uppercase tracking-widest text-white/30 mb-5">Navigate</h4>
+            <ul className="space-y-3 text-sm">
+              <li><Link href="/" className="text-white/60 hover:text-primary transition-colors">Home</Link></li>
+              <li><Link href="/courts" className="text-white/60 hover:text-primary transition-colors">Courts & Pricing</Link></li>
+              <li><Link href="/booking" className="text-white/60 hover:text-primary transition-colors">Book a Court</Link></li>
+              <li><Link href="/about" className="text-white/60 hover:text-primary transition-colors">About Us</Link></li>
             </ul>
           </div>
 
-          {/* Contact */}
-          <div className="md:col-span-3">
-            <h5 className="text-white/25 text-[10px] font-semibold uppercase tracking-[0.2em] mb-4">Contact</h5>
-            <ul className="space-y-2.5 text-sm text-white/45">
+          <div>
+            <h4 className="text-xs font-bold uppercase tracking-widest text-white/30 mb-5">Find Us</h4>
+            <ul className="space-y-3 text-sm text-white/60">
               <li>Al Olaya District, Riyadh</li>
-              <li>Saudi Arabia</li>
-              <li className="pt-1">info@tochkapadel.com</li>
-              <li className="pt-1 text-white/25 text-xs">
-                Sat – Thu: 6 AM – 12 AM<br />Fri: 2 PM – 12 AM
-              </li>
+              <li>info@tochkapadel.com</li>
+              <li>Sat–Thu: 6AM – 12AM</li>
+              <li>Fri: 2PM – 12AM</li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-border/30 pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] text-white/20">
-          <p>&copy; {year} Tochka Padel Club. All rights reserved.</p>
-          <div className="flex gap-5">
-            {["Instagram", "Twitter", "TikTok"].map((s) => (
-              <a key={s} href="#" className="hover:text-white/50 transition-colors">{s}</a>
-            ))}
+        <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-white/25">
+          <p>&copy; {new Date().getFullYear()} Tochka Padel Club. All rights reserved.</p>
+          <div className="flex gap-6 mt-4 md:mt-0">
+            <a href="#" className="hover:text-primary transition-colors">Instagram</a>
+            <a href="#" className="hover:text-primary transition-colors">Twitter</a>
+            <a href="#" className="hover:text-primary transition-colors">TikTok</a>
           </div>
         </div>
       </div>

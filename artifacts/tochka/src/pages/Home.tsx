@@ -7,7 +7,7 @@ import court1Img from "@/assets/images/court-1.png";
 import court2Img from "@/assets/images/court-2.png";
 import court3Img from "@/assets/images/court-3.png";
 import court4Img from "@/assets/images/court-4.png";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Zap, Coffee, Users, Star } from "lucide-react";
 
 const COURTS_PREVIEW = [
   { id: "court-1", name: "Court 1", type: "Standard Indoor", price: 80, img: court1Img },
@@ -16,169 +16,179 @@ const COURTS_PREVIEW = [
   { id: "court-4", name: "Court 4", type: "VIP Indoor", price: 150, img: court4Img },
 ];
 
-const FEATURES = [
-  "4 professional padel courts",
-  "Specialty coffee & café",
-  "Certified coaching programs",
-  "Pro shop & equipment rental",
-  "Private locker facilities",
-  "Tournament & event hosting",
-];
-
 export default function Home() {
   return (
     <Layout>
-      {/* ── HERO ── */}
-      <section className="relative h-screen flex flex-col overflow-hidden">
-        {/* Background */}
-        <div className="absolute inset-0">
-          <img src={heroImg} alt="" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/70 to-background/20" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+      {/* ── HERO — full dark with floating white card ── */}
+      <section className="relative min-h-screen flex flex-col overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img src={heroImg} alt="Tochka Padel" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-br from-black via-black/75 to-black/40" />
         </div>
 
-        {/* Content */}
-        <div className="relative z-10 flex-1 flex items-center">
-          <div className="max-w-7xl mx-auto px-6 md:px-10 w-full">
-            <div className="max-w-2xl">
+        {/* Logo top center */}
+        <motion.div
+          initial={{ opacity: 0, y: -16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="relative z-10 flex justify-center pt-28 pb-4"
+        >
+          <img src={logoImg} alt="Tochka" className="w-20 md:w-28 h-auto drop-shadow-2xl" />
+        </motion.div>
+
+        {/* Main content: left-dark text + right-white floating card */}
+        <div className="relative z-10 flex-1 flex items-end">
+          <div className="w-full max-w-7xl mx-auto px-5 md:px-8 pb-0">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-end">
+              {/* Left: headline on dark */}
               <motion.div
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7 }}
+                transition={{ duration: 0.8, delay: 0.1 }}
+                className="pb-16"
               >
-                <img src={logoImg} alt="Tochka Padel Club" className="w-16 h-16 object-contain mb-10 opacity-90" />
-                <span className="rule-yellow" />
-                <h1 className="font-heading font-semibold text-[clamp(3.5rem,7vw,6.5rem)] uppercase leading-[0.92] text-white mb-6 tracking-tight">
-                  Where Sport<br />Meets <span className="text-primary">Culture.</span>
+                <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 px-3 py-1 mb-6">
+                  <Star size={10} className="text-primary fill-primary" />
+                  <span className="text-primary text-xs font-bold tracking-widest uppercase">Riyadh's #1 Padel Club</span>
+                </div>
+
+                <h1 className="font-heading font-black uppercase leading-[0.88] tracking-tight text-white">
+                  <span className="block text-[clamp(4rem,11vw,9rem)]">Find</span>
+                  <span className="block text-[clamp(4rem,11vw,9rem)] text-primary">Your</span>
+                  <span className="block text-[clamp(4rem,11vw,9rem)]">Point.</span>
                 </h1>
-                <p className="text-white/55 text-base md:text-lg leading-relaxed mb-10 max-w-lg font-light">
-                  Tochka is Riyadh's premier padel club and café — a destination built for those who take both their game and their coffee seriously.
+              </motion.div>
+
+              {/* Right: white floating card rising from bottom */}
+              <motion.div
+                initial={{ opacity: 0, y: 60 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.3 }}
+                className="bg-white text-black p-8 md:p-10 self-end"
+              >
+                <p className="text-gray-500 text-sm leading-relaxed mb-6">
+                  Padel. Coffee. Community. The exact spot on the map where sport and social life collide — and where you always come back.
                 </p>
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-col sm:flex-row gap-3 mb-8">
                   <Link href="/booking" data-testid="link-hero-book"
-                    className="inline-flex items-center gap-2.5 bg-primary text-primary-foreground hover:bg-primary/90 px-7 py-3.5 text-xs font-heading font-semibold uppercase tracking-widest transition-all duration-200 hover:shadow-lg hover:shadow-primary/20 hover:-translate-y-px">
+                    className="flex-1 text-center bg-black text-white hover:bg-secondary px-6 py-3.5 font-heading font-bold uppercase tracking-widest text-xs transition-all duration-200 inline-flex items-center justify-center gap-2">
                     Book a Court <ArrowRight size={14} />
                   </Link>
                   <Link href="/courts" data-testid="link-hero-courts"
-                    className="inline-flex items-center gap-2.5 border border-white/20 text-white/80 hover:border-white/40 hover:text-white px-7 py-3.5 text-xs font-heading font-semibold uppercase tracking-widest transition-all duration-200">
-                    View Courts
+                    className="flex-1 text-center border border-black text-black hover:bg-black hover:text-white px-6 py-3.5 font-heading font-bold uppercase tracking-widest text-xs transition-all duration-200">
+                    See Courts
                   </Link>
+                </div>
+                {/* Mini stats */}
+                <div className="grid grid-cols-3 divide-x divide-gray-100 border-t border-gray-100 pt-5">
+                  {[{ v: "4", l: "Courts" }, { v: "500+", l: "Members" }, { v: "6", l: "Coaches" }].map((s) => (
+                    <div key={s.l} className="text-center px-2">
+                      <div className="font-heading font-black text-2xl text-black">{s.v}</div>
+                      <div className="text-gray-400 text-xs uppercase tracking-wider">{s.l}</div>
+                    </div>
+                  ))}
                 </div>
               </motion.div>
             </div>
           </div>
         </div>
+      </section>
 
-        {/* Bottom stat bar */}
+      {/* ── STORY — split panel: left white / right dark ── */}
+      <section className="flex flex-col lg:flex-row min-h-[500px]">
+        {/* Left: white */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="relative z-10 border-t border-white/8"
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="bg-white flex-1 flex flex-col justify-center p-10 md:p-16"
         >
-          <div className="max-w-7xl mx-auto px-6 md:px-10">
-            <div className="grid grid-cols-4 divide-x divide-white/8">
-              {[
-                { value: "4", label: "Courts" },
-                { value: "500+", label: "Members" },
-                { value: "6", label: "Coaches" },
-                { value: "2024", label: "Est." },
-              ].map((s) => (
-                <div key={s.label} className="py-5 px-6 text-center">
-                  <div className="font-heading font-semibold text-xl text-white">{s.value}</div>
-                  <div className="text-white/30 text-[10px] uppercase tracking-widest mt-0.5">{s.label}</div>
-                </div>
-              ))}
-            </div>
+          <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">Our Story</p>
+          <h2 className="font-heading font-black text-5xl md:text-6xl uppercase leading-tight text-black mb-6">
+            More than<br />a <span className="text-secondary">Club.</span>
+          </h2>
+          <p className="text-gray-500 leading-relaxed max-w-sm">
+            Tochka — точка — is Russian for "point." The precise spot on the map. We built this for the generation that plays hard, drinks good coffee, and lives at full intensity.
+          </p>
+        </motion.div>
+
+        {/* Right: dark with feature grid */}
+        <motion.div
+          initial={{ opacity: 0, x: 30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.15 }}
+          className="bg-background flex-1 p-10 md:p-16 flex flex-col justify-center"
+        >
+          <div className="grid grid-cols-2 gap-3">
+            {[
+              { icon: Zap, title: "4 Pro Courts", desc: "Built for performance", color: "bg-primary text-black" },
+              { icon: Coffee, title: "Specialty Café", desc: "World-class coffee", color: "bg-white text-black" },
+              { icon: Users, title: "Community", desc: "500+ active members", color: "bg-white/5 text-white border border-white/10" },
+              { icon: Star, title: "Pro Coaching", desc: "All skill levels", color: "bg-secondary text-white" },
+            ].map((item, i) => {
+              const Icon = item.icon;
+              return (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: 0.2 + i * 0.08 }}
+                  className={`${item.color} p-5`}
+                >
+                  <Icon size={20} className="mb-3" />
+                  <div className="font-heading font-bold uppercase text-sm">{item.title}</div>
+                  <div className="text-xs opacity-50 mt-0.5">{item.desc}</div>
+                </motion.div>
+              );
+            })}
           </div>
         </motion.div>
       </section>
 
-      {/* ── ABOUT SPLIT ── */}
-      <section className="flex flex-col lg:flex-row">
-        {/* Left — dark */}
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.65 }}
-          className="bg-background flex-1 flex flex-col justify-center px-8 md:px-14 py-20 lg:py-28"
-        >
-          <span className="rule-yellow" />
-          <h2 className="font-heading font-semibold text-4xl md:text-5xl uppercase leading-tight text-white mb-6 tracking-tight">
-            More Than<br />a Club.
-          </h2>
-          <p className="text-white/50 text-sm leading-relaxed max-w-sm font-light">
-            Tochka — точка — is Russian for "point." It's the place on the map where friends meet, games begin, and great coffee is always ready. We built this for people who believe sport and social life belong together.
-          </p>
-        </motion.div>
-
-        {/* Right — light */}
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.65, delay: 0.1 }}
-          className="panel-light flex-1 flex flex-col justify-center px-8 md:px-14 py-20 lg:py-28"
-        >
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-gray-400 mb-6">What's included</p>
-          <ul className="space-y-3.5">
-            {FEATURES.map((f) => (
-              <li key={f} className="flex items-center gap-3 text-sm text-gray-600">
-                <span className="w-4 h-4 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center shrink-0">
-                  <Check size={9} className="text-primary" strokeWidth={3} />
-                </span>
-                {f}
-              </li>
-            ))}
-          </ul>
-        </motion.div>
-      </section>
-
-      {/* ── COURTS ── */}
-      <section className="bg-background py-20 md:py-28 px-6 md:px-10">
+      {/* ── COURTS — dark bg with white court cards ── */}
+      <section className="bg-background py-20 px-5 md:px-8">
         <div className="max-w-7xl mx-auto">
-          {/* Section header */}
-          <div className="flex items-end justify-between mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
-              <span className="rule-yellow" />
-              <h2 className="font-heading font-semibold text-4xl md:text-5xl uppercase leading-tight text-white tracking-tight">
-                Our Courts
+              <p className="text-xs font-bold uppercase tracking-widest text-primary mb-2">The Courts</p>
+              <h2 className="font-heading font-black text-5xl md:text-6xl uppercase leading-tight text-white">
+                Pick Your<br />Arena.
               </h2>
             </div>
-            <Link href="/courts"
-              className="hidden md:inline-flex items-center gap-2 text-white/35 hover:text-white text-xs font-medium uppercase tracking-widest transition-colors pb-1">
-              All Courts <ArrowRight size={12} />
+            <Link href="/courts" className="inline-flex items-center gap-2 text-white/40 hover:text-primary text-xs font-bold uppercase tracking-widest transition-colors">
+              View All <ArrowRight size={12} />
             </Link>
           </div>
 
-          {/* Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {COURTS_PREVIEW.map((c, i) => (
+            {COURTS_PREVIEW.map((court, i) => (
               <motion.div
-                key={c.id}
-                initial={{ opacity: 0, y: 20 }}
+                key={court.id}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.07 }}
-                className="group overflow-hidden bg-card border border-border/50 hover:border-primary/30 transition-all duration-300"
+                transition={{ duration: 0.4, delay: i * 0.08 }}
+                className="bg-white text-black group overflow-hidden"
               >
-                <div className="relative h-44 overflow-hidden">
-                  <img src={c.img} alt={c.name}
+                <div className="relative h-40 overflow-hidden">
+                  <img src={court.img} alt={court.name}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                  <div className="absolute bottom-3 left-4">
-                    <p className="text-white/40 text-[10px] uppercase tracking-wider">{c.type}</p>
-                  </div>
+                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors duration-300" />
                 </div>
                 <div className="p-5">
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-heading font-semibold text-white uppercase text-base tracking-wide">{c.name}</h3>
-                    <span className="font-heading font-semibold text-primary text-lg">{c.price} <span className="text-white/25 text-xs font-normal">SAR</span></span>
+                  <div className="flex justify-between items-start mb-1">
+                    <h3 className="font-heading font-bold uppercase text-black text-lg">{court.name}</h3>
+                    <span className="font-heading font-black text-black text-xl">{court.price}<span className="text-xs text-gray-400 font-normal"> SAR</span></span>
                   </div>
-                  <Link href={`/booking?court=${c.id}`}
-                    className="block text-center border border-border/60 text-white/50 hover:border-primary hover:text-primary py-2.5 text-[10px] font-semibold uppercase tracking-widest transition-all duration-200">
-                    Reserve
+                  <p className="text-gray-400 text-xs uppercase tracking-wider mb-4">{court.type}</p>
+                  <Link
+                    href={`/booking?court=${court.id}`}
+                    className="block text-center bg-black text-white hover:bg-primary hover:text-black py-2.5 text-xs font-heading font-bold uppercase tracking-widest transition-all duration-200"
+                  >
+                    Book
                   </Link>
                 </div>
               </motion.div>
@@ -187,28 +197,28 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── CTA SPLIT ── */}
+      {/* ── CTA — split: left dark / right white ── */}
       <section className="flex flex-col lg:flex-row min-h-64">
-        {/* Left — light */}
-        <div className="panel-light flex-1 flex flex-col justify-center px-8 md:px-14 py-16 lg:py-20">
-          <span className="rule-yellow" />
-          <h2 className="font-heading font-semibold text-4xl md:text-5xl uppercase leading-tight text-gray-900 tracking-tight mb-3">
-            Ready to<br />Book?
-          </h2>
-          <p className="text-gray-400 text-sm font-light leading-relaxed max-w-xs">
-            Courts are available daily from 6 AM. Peak-hour slots go fast — secure yours in under two minutes.
-          </p>
+        {/* Left: dark with text */}
+        <div className="bg-background flex-1 flex items-center px-10 md:px-16 py-16">
+          <div>
+            <h2 className="font-heading font-black text-5xl md:text-6xl uppercase leading-tight text-white">
+              Ready to<br /><span className="text-primary">Play?</span>
+            </h2>
+            <p className="text-white/40 mt-3 text-sm">Courts fill up fast — especially evenings.</p>
+          </div>
         </div>
 
-        {/* Right — dark */}
-        <div className="bg-background flex-1 flex flex-col justify-center px-8 md:px-14 py-16 lg:py-20 gap-4">
-          <Link href="/booking"
-            className="inline-flex items-center justify-center gap-2.5 bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-4 text-xs font-heading font-semibold uppercase tracking-widest transition-all duration-200 hover:shadow-lg hover:shadow-primary/20 hover:-translate-y-px w-full md:w-auto md:self-start">
-            Book a Court <ArrowRight size={14} />
+        {/* Right: white with CTA */}
+        <div className="bg-white flex-1 flex flex-col items-center justify-center px-10 md:px-16 py-16 gap-6">
+          <Link
+            href="/booking"
+            className="w-full max-w-xs text-center bg-black text-white hover:bg-secondary px-8 py-5 font-heading font-bold uppercase tracking-widest text-sm transition-all duration-200 hover:scale-105 inline-flex items-center justify-center gap-2"
+          >
+            Book a Court <ArrowRight size={16} />
           </Link>
-          <Link href="/courts"
-            className="inline-flex items-center gap-1.5 text-white/30 hover:text-white text-xs uppercase tracking-widest font-medium transition-colors">
-            View all courts & pricing <ArrowRight size={11} />
+          <Link href="/courts" className="text-gray-400 hover:text-black text-xs font-bold uppercase tracking-widest transition-colors">
+            See All Courts →
           </Link>
         </div>
       </section>
