@@ -10,144 +10,167 @@ import court4Img from "@/assets/images/court-4.png";
 const COURTS = [
   {
     id: "court-1",
+    num: "01",
     name: "Court 1",
     type: "Standard Indoor",
-    description: "Our signature indoor court with premium glass walls and professional non-glare lighting.",
+    description: "Our core court — glass walls, professional lighting, premium AstroTurf. The perfect arena for your daily game.",
     price: 80,
-    features: ["Glass walls", "4 players", "Indoor", "Standard turf"],
-    image: court1Img
+    tag: "Most Popular",
+    tagColor: "bg-primary text-black",
+    features: ["Glass walls", "4 players max", "Indoor", "Non-glare lighting", "Standard turf"],
+    image: court1Img,
+    dark: true,
   },
   {
     id: "court-2",
+    num: "02",
     name: "Court 2",
     type: "Premium Indoor",
-    description: "Elevated experience with panoramic views of the entire club and advanced shock-absorbing turf.",
+    description: "Panoramic views across the entire club. Advanced shock-absorbing turf and match recording included.",
     price: 120,
-    features: ["Panoramic view", "4 players", "Indoor", "Premium turf", "Match recording"],
-    image: court2Img
+    tag: "Premium",
+    tagColor: "bg-secondary text-white",
+    features: ["Panoramic view", "4 players max", "Indoor", "Match recording", "Premium turf"],
+    image: court2Img,
+    dark: false,
   },
   {
     id: "court-3",
+    num: "03",
     name: "Court 3",
     type: "Outdoor",
-    description: "Feel the night air under dramatic stadium floodlights. Perfect for cooler evenings.",
+    description: "Open-air action under dramatic stadium floodlights. Feel the night air and the energy of a real match atmosphere.",
     price: 60,
-    features: ["Night lighting", "4 players", "Outdoor", "Spectator benches"],
-    image: court3Img
+    tag: "Best Value",
+    tagColor: "bg-primary text-black",
+    features: ["Stadium lighting", "4 players max", "Outdoor", "Spectator seating"],
+    image: court3Img,
+    dark: true,
   },
   {
     id: "court-4",
+    num: "04",
     name: "Court 4",
     type: "VIP Indoor",
-    description: "The ultimate padel experience. Fully private with dedicated lounge access and refreshment service.",
+    description: "The full experience. Fully private with your own dedicated lounge, refreshment service, and premium amenities.",
     price: 150,
-    features: ["Private lounge", "4 players", "Indoor", "Refreshment service", "Premium amenities"],
-    image: court4Img
-  }
+    tag: "VIP",
+    tagColor: "bg-black text-primary border border-primary/30",
+    features: ["Private lounge", "4 players max", "Indoor", "Refreshment service", "Premium amenities"],
+    image: court4Img,
+    dark: false,
+  },
 ];
 
 export default function Courts() {
   return (
     <Layout>
-      <div className="pt-24 pb-12 bg-background border-b border-border/50">
-        <div className="container mx-auto px-4 md:px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="max-w-3xl"
-          >
-            <h1 className="text-5xl md:text-7xl font-heading font-black uppercase tracking-tight text-white mb-6">
-              Our <span className="text-primary">Courts</span>
+      {/* Header — dark */}
+      <section className="pt-32 pb-16 bg-background px-5 md:px-8 border-b border-white/5">
+        <div className="max-w-7xl mx-auto">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+            <p className="text-xs font-bold uppercase tracking-widest text-primary mb-4">The Courts</p>
+            <h1 className="font-heading font-black text-[clamp(3rem,8vw,7rem)] uppercase leading-[0.9] text-white">
+              Pick Your<br />Arena.
             </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Four state-of-the-art courts designed for optimal performance. Whether you're a casual player or a seasoned pro, Tochka offers the perfect stage for your next match.
-            </p>
           </motion.div>
         </div>
-      </div>
+      </section>
 
-      <div className="py-16 bg-background">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
-            {COURTS.map((court, idx) => (
-              <motion.div 
-                key={court.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.1 }}
-                className="bg-card border border-border overflow-hidden flex flex-col group"
-              >
-                <div className="relative h-64 md:h-80 overflow-hidden">
-                  <div className="absolute inset-0 bg-background/20 group-hover:bg-transparent transition-colors duration-500 z-10" />
-                  <img 
-                    src={court.image} 
-                    alt={court.name} 
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute top-4 right-4 z-20 bg-background/80 backdrop-blur-md px-4 py-2 border border-border">
-                    <span className="font-heading font-bold text-xl text-primary">{court.price} SAR</span>
-                    <span className="text-xs text-muted-foreground uppercase tracking-wider ml-1">/ hr</span>
-                  </div>
+      {/* Courts — alternating dark/white */}
+      {COURTS.map((court, idx) => (
+        <section
+          key={court.id}
+          data-testid={`section-court-${court.id}`}
+          className={court.dark ? "bg-background py-16 md:py-24 px-5 md:px-8" : "light-section py-16 md:py-24 px-5 md:px-8"}
+        >
+          <div className="max-w-7xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className={`grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16 items-center ${idx % 2 !== 0 ? "lg:grid-flow-dense" : ""}`}
+            >
+              {/* Image */}
+              <div className={`relative overflow-hidden ${idx % 2 !== 0 ? "lg:col-start-2" : ""}`}>
+                <img
+                  src={court.image}
+                  alt={court.name}
+                  className="w-full h-72 md:h-96 object-cover"
+                />
+                {/* Number overlay */}
+                <div className={`absolute top-4 left-4 font-heading font-black text-8xl leading-none select-none pointer-events-none ${court.dark ? "text-white/5" : "text-black/5"}`}>
+                  {court.num}
                 </div>
-                
-                <div className="p-6 md:p-8 flex-1 flex flex-col">
-                  <div className="flex justify-between items-start mb-4">
-                    <div>
-                      <h2 className="text-3xl font-heading font-bold uppercase tracking-wide mb-1">{court.name}</h2>
-                      <p className="text-secondary font-semibold uppercase tracking-wider text-sm">{court.type}</p>
-                    </div>
-                  </div>
-                  
-                  <p className="text-muted-foreground mb-6 line-clamp-2">
-                    {court.description}
-                  </p>
-                  
-                  <div className="mb-8 flex-1">
-                    <ul className="grid grid-cols-2 gap-y-3 gap-x-4">
-                      {court.features.map((feature, i) => (
-                        <li key={i} className="flex items-start text-sm text-gray-300">
-                          <Check className="text-primary shrink-0 mr-2 h-5 w-5" />
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  
-                  <Link 
-                    href={`/booking?court=${court.id}`}
-                    className="w-full bg-transparent border border-primary text-primary hover:bg-primary hover:text-primary-foreground px-6 py-4 text-center font-heading font-bold uppercase tracking-widest transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground"
-                  >
-                    Book This Court
-                  </Link>
+                {/* Price badge */}
+                <div className="absolute bottom-4 right-4 bg-black/80 backdrop-blur-sm px-5 py-3 border border-white/10">
+                  <span className="font-heading font-black text-2xl text-primary">{court.price}</span>
+                  <span className="text-white/50 text-xs ml-1">SAR/hr</span>
                 </div>
-              </motion.div>
-            ))}
+              </div>
+
+              {/* Info */}
+              <div className={idx % 2 !== 0 ? "lg:col-start-1 lg:row-start-1" : ""}>
+                <div className="flex items-center gap-3 mb-5">
+                  <span className={`text-xs font-bold px-3 py-1 uppercase tracking-widest ${court.tagColor}`}>{court.tag}</span>
+                  <span className={`text-xs uppercase tracking-widest font-bold ${court.dark ? "text-white/30" : "text-gray-400"}`}>{court.type}</span>
+                </div>
+
+                <h2 className={`font-heading font-black text-5xl md:text-6xl uppercase mb-4 ${court.dark ? "text-white" : "text-black"}`}>
+                  {court.name}
+                </h2>
+
+                <p className={`text-base leading-relaxed mb-8 ${court.dark ? "text-white/50" : "text-gray-500"}`}>
+                  {court.description}
+                </p>
+
+                <ul className="grid grid-cols-2 gap-3 mb-8">
+                  {court.features.map((f) => (
+                    <li key={f} className="flex items-center gap-2 text-sm">
+                      <Check size={14} className="text-primary shrink-0" />
+                      <span className={court.dark ? "text-white/70" : "text-gray-600"}>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <Link
+                  href={`/booking?court=${court.id}`}
+                  data-testid={`link-book-${court.id}`}
+                  className={`inline-flex items-center gap-2 px-8 py-4 font-heading font-bold uppercase tracking-widest text-sm transition-all duration-200 hover:scale-105 ${
+                    court.dark
+                      ? "bg-primary text-black hover:bg-white"
+                      : "bg-black text-white hover:bg-secondary"
+                  }`}
+                >
+                  Book {court.name} <ArrowRight size={16} />
+                </Link>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+      ))}
+
+      {/* Rentals — dark */}
+      <section className="bg-background py-16 px-5 md:px-8 border-t border-white/5">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="font-heading font-black text-3xl md:text-4xl uppercase text-white mb-8">
+            Need <span className="text-primary">Equipment?</span>
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl">
+            <div className="glass border border-white/5 p-6">
+              <h3 className="font-heading font-bold uppercase text-primary text-sm tracking-wider mb-1">Racket Rental</h3>
+              <p className="font-heading font-black text-3xl text-white mb-1">30 <span className="text-base font-normal text-white/40">SAR/session</span></p>
+              <p className="text-white/40 text-xs">Premium carbon fiber rackets</p>
+            </div>
+            <div className="glass border border-white/5 p-6">
+              <h3 className="font-heading font-bold uppercase text-secondary text-sm tracking-wider mb-1">Padel Balls</h3>
+              <p className="font-heading font-black text-3xl text-white mb-1">45 <span className="text-base font-normal text-white/40">SAR/can</span></p>
+              <p className="text-white/40 text-xs">Pro-grade pressurized balls (3-pack)</p>
+            </div>
           </div>
         </div>
-      </div>
-      
-      <div className="py-24 bg-card border-t border-border">
-        <div className="container mx-auto px-4 md:px-6 text-center max-w-4xl">
-          <h2 className="text-3xl md:text-5xl font-heading font-black uppercase tracking-tight mb-8">Need Equipment?</h2>
-          <p className="text-lg text-muted-foreground mb-8">
-            Our pro shop offers premium racket rentals and padel balls for purchase. Arrive empty-handed, step onto the court fully equipped.
-          </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-8 text-left">
-            <div className="bg-background border border-border p-6 flex-1">
-              <h3 className="font-heading text-xl font-bold uppercase text-primary mb-2">Racket Rental</h3>
-              <p className="text-2xl font-bold mb-1">30 SAR <span className="text-sm font-normal text-muted-foreground">/ session</span></p>
-              <p className="text-sm text-muted-foreground">Premium carbon fiber rackets</p>
-            </div>
-            <div className="bg-background border border-border p-6 flex-1">
-              <h3 className="font-heading text-xl font-bold uppercase text-secondary mb-2">Padel Balls</h3>
-              <p className="text-2xl font-bold mb-1">45 SAR <span className="text-sm font-normal text-muted-foreground">/ can of 3</span></p>
-              <p className="text-sm text-muted-foreground">Pro-grade pressurized balls</p>
-            </div>
-          </div>
-        </div>
-      </div>
+      </section>
     </Layout>
   );
 }
